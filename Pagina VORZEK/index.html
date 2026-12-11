@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VORZEK | Tienda Online</title>
+    <link rel="stylesheet" href="vorzek.css">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            VORZEK
+        </div>
+        <nav>
+            <a href="#inicio" class="enlace-nav activo">Inicio</a>
+            <a href="#productos" class="enlace-nav">Productos</a>
+            <a href="informacion.html" class="enlace-nav">Información</a>
+        </nav>
+        <div class="carrito" onclick="alternarCarrito()">
+            🛒 Carrito (<span id="contador-carrito">0</span>)
+        </div>
+        <button class="carrito-flotante" onclick="alternarCarrito()">
+            🛒 <span id="contador-carrito-flotante">0</span>
+        </button>
+        <div id="notificacion-carrito" class="notificacion-carrito">
+            ✓ Producto añadido al carrito
+        </div>
+    </header>
+    <section class="inicio" id="inicio">
+        <div class="contenido-inicio">
+            <p class="etiqueta-inicio">VORZEK STORE · TIENDA ONLINE</p>
+            <h1>
+                NO SIGAS<br>
+                LAS REGLAS.<br>
+                <span>MARCA TU ESTILO.</span>
+            </h1>
+            <p>
+                Encuentra accesorios que reflejen tu personalidad.
+                Tu estilo, tus reglas.
+            </p>
+            <a href="#productos" class="boton-comprar">
+                EXPLORAR COLECCIÓN
+            </a>
+            <div class="texto-inferior-inicio">
+                <span>VORZEK</span>
+                <span>ESTILO SIN LÍMITES</span>
+            </div>
+        </div>
+    </section>
+    <section class="productos" id="productos">
+        <h2>NUESTROS PRODUCTOS</h2>
+        <p class="subtitulo">Descubre nuestra colección</p>
+        <div class="buscador-productos">
+            <input
+                type="text"
+                id="buscar-producto"
+                placeholder="Buscar productos..."
+                oninput="buscarProductos()"
+            >
+        </div>
+        <div class="filtro-precio">
+            <select id="ordenar-precio" onchange="ordenarProductos()">
+                <option value="">Ordenar por precio</option>
+                <option value="menor">Precio: menor a mayor</option>
+                <option value="mayor">Precio: mayor a menor</option>
+            </select>
+        </div>
+        <div class="categorias-productos">
+            <button class="categoria-activa" onclick="filtrarCategoria('todos', this)">TODOS</button>
+            <button onclick="filtrarCategoria('mano', this)">MANOPLAS</button>
+        </div>
+        <div class="lista-productos">
+        </div>
+    </section>
+    <div class="fondo-carrito oculto" id="fondo-carrito"
+         onclick="alternarCarrito()">
+    </div>
+    <section class="ventana-carrito oculto" id="ventana-carrito">
+        <div class="encabezado-carrito">
+            <h2>MI CARRITO</h2>
+            <button class="cerrar-carrito" onclick="alternarCarrito()">
+                ✕
+            </button>
+        </div>
+        <div id="productos-carrito">
+        </div>
+        <div class="pie-carrito">
+            <h3 id="total-carrito">Total: S/ 0.00</h3>
+            <div class="metodo-envio">
+            <h3>MÉTODO DE ENVÍO</h3>
+            <label>
+                <input type="radio" name="envio" value="Motorizado">
+                Envío por motorizado
+            </label>
+            <label>
+                <input type="radio" name="envio" value="Shalom">
+                Envío por Shalom
+            </label>
+            <p class="mensaje-error-envio">Selecciona un método de envío para continuar.</p>
+            </div>
+            <button onclick="comprarPorWhatsApp()">
+                COMPRAR POR WHATSAPP
+            </button>
+            <button class="seguir-comprando" onclick="alternarCarrito()">
+                SEGUIR COMPRANDO
+            </button>
+        </div>
+    </section>
+    <footer class="pie-pagina">
+    <div class="footer-contenido">
+        <div class="footer-marca">
+            <h2>VORZEK</h2>
+            <p>Diseño, estilo y personalidad.</p>
+        </div>
+        <div class="footer-enlaces">
+            <h3>NAVEGACIÓN</h3>
+            <a href="index.html">Inicio</a>
+            <a href="index.html#productos">Productos</a>
+            <a href="informacion.html">Información de compra</a>
+        </div>
+        <div class="footer-contacto">
+            <h3>CONTÁCTANOS</h3>
+            <a href="https://wa.me/51935799773" target="_blank" rel="noopener noreferrer" class="red-social">
+                <img src="https://cdn.simpleicons.org/whatsapp/25D366" alt="WhatsApp">
+                WhatsApp
+            </a>
+            <a href="https://www.tiktok.com/@vorzek.store" target="_blank" rel="noopener noreferrer" class="red-social">
+                <img src="https://cdn.simpleicons.org/tiktok/ffffff" alt="TikTok">
+                TikTok
+            </a>
+            <span class="red-social proxima-red">
+                <img src="https://cdn.simpleicons.org/instagram/E4405F" alt="Instagram">
+                Instagram · Próximamente
+            </span>
+            <span class="red-social proxima-red">
+                <img src="https://cdn.simpleicons.org/facebook/1877F2" alt="Facebook">
+                Facebook · Próximamente
+            </span>
+        </div>
+    </div>
+    <div class="linea-footer"></div>
+    <small>© 2026 VORZEK. Todos los derechos reservados.</small>
+    </footer>
+    <div id="aviso-carrito-vacio" class="aviso-overlay oculto">
+        <div class="aviso-contenido">
+            <div class="aviso-icono">🛒</div>
+            <h2>CARRITO VACÍO</h2>
+            <p>Agrega productos a tu carrito antes de continuar con la compra.</p>
+            <button onclick="cerrarAvisoCarrito()">ENTENDIDO</button>
+        </div>
+    </div>
+    <div id="confirmar-eliminar" class="aviso-overlay oculto">
+        <div class="aviso-contenido">
+            <div class="aviso-icono">🗑️</div>
+            <h2>¿ELIMINAR PRODUCTO?</h2>
+            <p>¿Estás seguro de que deseas eliminar este producto del carrito?</p>
+    
+            <button onclick="confirmarEliminacion()">SÍ, ELIMINAR</button>
+            <button onclick="cancelarEliminacion()">CANCELAR</button>
+        </div>
+    </div>
+<script src="vorzek.js"></script>
+</body>
+</html>
